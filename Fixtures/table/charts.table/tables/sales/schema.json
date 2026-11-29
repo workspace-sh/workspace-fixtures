@@ -10,31 +10,29 @@
       "name": "stage",
       "title": "Stage",
       "type": "string",
-      "constraints": {
-        "enum": [
-          {
-            "value": "lead",
-            "label": "Lead",
-            "color": "blue"
-          },
-          {
-            "value": "talks",
-            "label": "In talks",
-            "color": "yellow"
-          },
-          {
-            "value": "won",
-            "label": "Won",
-            "color": "green"
-          },
-          {
-            "value": "lost",
-            "label": "Lost",
-            "color": "red"
-          }
-        ]
-      },
-      "id": "rxf5d8qd3dqne"
+      "id": "rxf5d8qd3dqne",
+      "categories": [
+        {
+          "value": "lead",
+          "label": "Lead",
+          "color": "blue"
+        },
+        {
+          "value": "talks",
+          "label": "In talks",
+          "color": "yellow"
+        },
+        {
+          "value": "won",
+          "label": "Won",
+          "color": "green"
+        },
+        {
+          "value": "lost",
+          "label": "Lost",
+          "color": "red"
+        }
+      ]
     },
     {
       "name": "region",
