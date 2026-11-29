@@ -33,7 +33,7 @@ def action(edn: str) -> str:
 
 def kept(ref: str, shown: str) -> str:
     """A place an action keeps a value, not run yet."""
-    return f"<!--[kept {ref}]-->{shown}<!--[/kept]-->"
+    return f"<!--[kept {ref}]-->{shown}<!--[kept/end]-->"
 
 
 # Each section: a heading, what it shows, the places, and the actions they use.
@@ -56,9 +56,9 @@ SECTIONS = [
     },
     {
         "heading": "Kept for a while",
-        "about": "`:fresh \"PT2M\"`: runs on opening only when its value is more than two minutes old. Open, close and reopen within two minutes: the time doesn't change.",
+        "about": "`:fresh {:minutes 2}`: runs on opening only when its value is more than two minutes old. Open, close and reopen within two minutes: the time doesn't change.",
         "places": [("Fresh", kept("demo/fresh", "not run yet"))],
-        "actions": ['{:id :demo/fresh :on :open :fresh "PT2M"\n :fn (fn [_ env ctx] {:keep (str "ran at " (env/now))})}'],
+        "actions": ['{:id :demo/fresh :on :open :fresh {:minutes 2}\n :fn (fn [_ env ctx] {:keep (str "ran at " (env/now))})}'],
     },
     {
         "heading": "From the web, once allowed",
@@ -146,10 +146,10 @@ CODE_SECTION = """## Never run: written about, in code
 A marker or an action inside code is text about actions, so it shows as written and nothing runs:
 
 ```markdown
-Total: <!--[kept demo/total {:items [1 2]}]-->?<!--[/kept]-->
+Total: <!--[kept demo/total {:items [1 2]}]-->?<!--[kept/end]-->
 ```
 
-And inline: `<!--[kept demo/opened]-->not run<!--[/kept]-->`."""
+And inline: `<!--[kept demo/opened]-->not run<!--[kept/end]-->`."""
 
 
 def document(title: str, in_bundle: bool) -> str:
@@ -220,7 +220,7 @@ def table(path: Path) -> None:
             {"id": "f8opened", "name": "opened", "type": "string", "x-action": "places/opened"},
         ],
         "x-actions": {
-            "places/coords": '{:id :places/coords :on [:edit "city"] :fresh "P30D" :needs {:fetch ["nominatim.openstreetmap.org"]} :fn (fn [{:keys [city]} env ctx] (let [r (first (env/fetch "https://nominatim.openstreetmap.org/search" {:q city :format "json" :limit 1}))] {:keep (str (get r :lat) ", " (get r :lon))}))}',
+            "places/coords": '{:id :places/coords :on [:edit "city"] :fresh {:days 30} :needs {:fetch ["nominatim.openstreetmap.org"]} :fn (fn [{:keys [city]} env ctx] (let [r (first (env/fetch "https://nominatim.openstreetmap.org/search" {:q city :format "json" :limit 1}))] {:keep (str (get r :lat) ", " (get r :lon))}))}',
             "places/opened": '{:id :places/opened :on :open :fn (fn [_ env ctx] {:keep (str "ran at " (env/now))})}',
         },
     }
