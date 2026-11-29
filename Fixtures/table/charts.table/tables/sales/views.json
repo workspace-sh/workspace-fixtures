@@ -1,0 +1,65 @@
+[
+  {
+    "id": "96xxyhesuejxi",
+    "name": "Value by stage",
+    "layout": "chart",
+    "chart_type": "bar",
+    "chart_x": "stage",
+    "chart_y": {
+      "field": "value",
+      "total": "sum"
+    }
+  },
+  {
+    "id": "85kj73p81yz9p",
+    "name": "By month and region",
+    "layout": "chart",
+    "chart_type": "bar",
+    "chart_x": "closed",
+    "chart_y": {
+      "field": "value",
+      "total": "sum"
+    },
+    "chart_series": "region"
+  },
+  {
+    "id": "ndtuc8uh8kwh7",
+    "name": "Average deal",
+    "layout": "chart",
+    "chart_type": "line",
+    "chart_x": "closed",
+    "chart_y": {
+      "field": "value",
+      "total": "average"
+    },
+    "chart_series": "region"
+  },
+  {
+    "id": "z1krny79fiog9",
+    "name": "Value over time",
+    "layout": "chart",
+    "chart_type": "area",
+    "chart_x": "closed",
+    "chart_y": {
+      "field": "value",
+      "total": "sum"
+    },
+    "chart_series": "region"
+  },
+  {
+    "id": "59cwysf1oxfeb",
+    "name": "Share by stage",
+    "layout": "chart",
+    "chart_type": "pie",
+    "chart_x": "stage",
+    "chart_y": {
+      "field": "value",
+      "total": "sum"
+    }
+  },
+  {
+    "id": "b3j1zmkguwams",
+    "name": "All deals",
+    "layout": "table"
+  }
+]
