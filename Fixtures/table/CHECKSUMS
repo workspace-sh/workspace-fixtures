@@ -1,4 +1,4 @@
-# The example tables from workspace-sh/workspace-fixtures Fixtures/table (c92a209 2026-11-22), written by table-file-format's npm run fixtures:export.
+# The example tables from workspace-sh/workspace-fixtures Fixtures/table (e49d1cb 2026-11-24), written by table-file-format's npm run fixtures:export.
 bf0ae7a9ce6e4a6ba44f4773d760745ba5fb3f07f492ea74d0689d3a94fd2782  calendars.table/meta.json
 f8a193d6de27c54507467d296295de65b9df2914578237aad7f22594a23489c7  calendars.table/tables/events/meta.json
 b11a01e6f9415c9c2a210d3a8357c6338e111136714b0ca2abb71733ec2b5416  calendars.table/tables/events/rows/0001.ndjson
@@ -9,6 +9,12 @@ b74a85e3b58aaab4d9aa85f3be12bff3169608400f828a4973e6217322c4a9bc  calendars.tabl
 3ab344babd9ed0ce996d32ccc8d28887b3574a40b6ceb654cd7a9f6641582e1e  calendars.table/tables/milestones/schema.json
 c0eb9838324b17ed978999875d02baa3df1881da7e2c5ee744984fe4a43c6781  calendars.table/tables/milestones/views.json
 140571aa8e436998c797cf703d73455107a564d4bfb5e2a12c157bdb648a343c  single-file/calendars.table
+1abc66f0cc3365110275c78f44e70dbb022d3ad49457e72d633997e58bf6956d  charts.table/meta.json
+3b02317cbb247175c2e5fa2c10c3e20497c1c404f9e59c588c583dbcfb9d4123  charts.table/tables/sales/meta.json
+7c355c15297e82ddf515f45945d600597f44ffe5237c1780694806d81b09b048  charts.table/tables/sales/rows/0001.ndjson
+ea7c1340f16e3e1af5afde5aabb003d7e527f901cfa7450f6a9ec7669092201c  charts.table/tables/sales/schema.json
+901b42289f0d3f5430278fab3f01cee369fbb5b0def26601a821f0b8d88aab43  charts.table/tables/sales/views.json
+b72ad4e95e0c35884be89ee031ab54d535599a691e99ae9036aaf5ac95208ef9  single-file/charts.table
 e5f07c00ed54106be7d6bd9f3260fdbd5d9c5bba3896cf764d4f9628514a68e8  crm.table/meta.json
 3ebb84669fac94782253eec1813d4f1df3d3d1b747aefc4853c0987d000be5f0  crm.table/tables/companies/attachments/co-atlas.svg
 34a8ea8be25b24886a65916c32c021b01de654d6f1f3c0d299a676928207008f  crm.table/tables/companies/attachments/co-fern.svg

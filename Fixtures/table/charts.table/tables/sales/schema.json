@@ -1,0 +1,59 @@
+{
+  "fields": [
+    {
+      "name": "deal",
+      "title": "Deal",
+      "type": "string",
+      "id": "wj3drgzdpnf54"
+    },
+    {
+      "name": "stage",
+      "title": "Stage",
+      "type": "string",
+      "constraints": {
+        "enum": [
+          {
+            "value": "lead",
+            "label": "Lead",
+            "color": "blue"
+          },
+          {
+            "value": "talks",
+            "label": "In talks",
+            "color": "yellow"
+          },
+          {
+            "value": "won",
+            "label": "Won",
+            "color": "green"
+          },
+          {
+            "value": "lost",
+            "label": "Lost",
+            "color": "red"
+          }
+        ]
+      },
+      "id": "rxf5d8qd3dqne"
+    },
+    {
+      "name": "region",
+      "title": "Region",
+      "type": "string",
+      "id": "14j8umgczgrdp"
+    },
+    {
+      "name": "value",
+      "title": "Value",
+      "type": "number",
+      "display": "currency:EUR",
+      "id": "95w77zuxmxfu9"
+    },
+    {
+      "name": "closed",
+      "title": "Closed",
+      "type": "date",
+      "id": "ih1r84kij94nr"
+    }
+  ]
+}
