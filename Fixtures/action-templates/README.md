@@ -4,7 +4,7 @@ How a kept value looks: formatted text, lists, tables and table columns, made by
 
 | Fixture | What it has |
 |---|---|
-| `Actions Guide.md` | Every part of the format, with an example of each: markers, triggers, templates and every tag, table columns, the language, errors, edits, permission and limits. Its tables were made by running them |
+| `Actions Guide.md` | A course of fifteen steps, then the whole format as a reference: source, live result and what the file says afterwards. Its tables were made by running them |
 | `Formatting.md` | Every kind of text in a line, a template in the marker and in the action, values that start a line, and a mistake |
 | `Lists and Blocks.md` | Lists, tick boxes, a table, a quote, an alert, code, a collapsed section, and where a list goes |
 | `Table Columns.md` | A column and a single cell filled by a marker under the table, and one with a mistake |
