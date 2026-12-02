@@ -4,7 +4,7 @@ Workspace actions in every format that holds one: small functions a document car
 
 Every value says when it last ran, so whether its action ran can be seen at a glance. An action that's stopped leaves its last value in the file, because a kept value is part of the document.
 
-All of these but this README are made by [`scripts/make-actions.py`](../../scripts/make-actions.py). Change the script and run it again rather than editing a fixture by hand.
+All of these but this README and `templates/` are made by [`scripts/make-actions.py`](../../scripts/make-actions.py). Change the script and run it again rather than editing a fixture by hand.
 
 | Fixture | What it has |
 |---|---|
@@ -15,3 +15,7 @@ All of these but this README are made by [`scripts/make-actions.py`](../../scrip
 | `Packing.txt`, `Budget.table` | What the document and the canvas read. Edit them to make the actions that watch them run again. |
 
 Run through the engine on 28 Nov 2026 with every action allowed: each ran, waited or failed as its section says.
+
+## Templates
+
+[`templates/`](templates/) shows how a kept value looks: formatted text, lists, tables and table columns, made by EDN templates. It's written by hand, not by the script; see [`templates/README.md`](templates/README.md).

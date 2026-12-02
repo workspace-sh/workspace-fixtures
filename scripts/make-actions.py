@@ -267,10 +267,10 @@ def textpack(bundle: Path, pack: Path) -> None:
 
 
 def main() -> None:
-    # Everything but the README is made here, so it's made afresh.
+    # Everything but the README and the templates (written by hand) is made here, so it's made afresh.
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.iterdir():
-        if f.name != "README.md":
+        if f.name not in ("README.md", "templates"):
             shutil.rmtree(f) if f.is_dir() else f.unlink()
     write(OUT / "Every Action.md", document("Every Action", in_bundle=False))
     # One line and no newline at its end: an action keeps what it reads as it is, and a newline would split the line it's kept in.
