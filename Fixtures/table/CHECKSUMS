@@ -1,4 +1,4 @@
-# The example tables from workspace-sh/workspace-fixtures Fixtures/table (b627ca0 2026-11-29), written by table-file-format's npm run fixtures:export.
+# The example tables from workspace-sh/workspace-fixtures Fixtures/table (e90afa6 2026-12-13), written by table-file-format's npm run fixtures:export.
 bf0ae7a9ce6e4a6ba44f4773d760745ba5fb3f07f492ea74d0689d3a94fd2782  calendars.table/meta.json
 f8a193d6de27c54507467d296295de65b9df2914578237aad7f22594a23489c7  calendars.table/tables/events/meta.json
 b11a01e6f9415c9c2a210d3a8357c6338e111136714b0ca2abb71733ec2b5416  calendars.table/tables/events/rows/0001.ndjson
@@ -13,8 +13,8 @@ c0eb9838324b17ed978999875d02baa3df1881da7e2c5ee744984fe4a43c6781  calendars.tabl
 3b02317cbb247175c2e5fa2c10c3e20497c1c404f9e59c588c583dbcfb9d4123  charts.table/tables/sales/meta.json
 7c355c15297e82ddf515f45945d600597f44ffe5237c1780694806d81b09b048  charts.table/tables/sales/rows/0001.ndjson
 fc41729f43f8dd67a431a7a5cd2e90e9cf81f4612c8aa11ab907f3b4dd81b650  charts.table/tables/sales/schema.json
-901b42289f0d3f5430278fab3f01cee369fbb5b0def26601a821f0b8d88aab43  charts.table/tables/sales/views.json
-340facf6dc972d72351b3c3b9e728c90624d56d0f0dce84a7969094e089168cc  single-file/charts.table
+df7ec41a9860d9e7849ed8dd5cbd8c7808cf582f91a74ea7c8ef2430fdf420a6  charts.table/tables/sales/views.json
+163406cd93bad5d93e7b712d3c958b5c57e6693e6162802e3e1054d972b16979  single-file/charts.table
 e5f07c00ed54106be7d6bd9f3260fdbd5d9c5bba3896cf764d4f9628514a68e8  crm.table/meta.json
 3ebb84669fac94782253eec1813d4f1df3d3d1b747aefc4853c0987d000be5f0  crm.table/tables/companies/attachments/co-atlas.svg
 34a8ea8be25b24886a65916c32c021b01de654d6f1f3c0d299a676928207008f  crm.table/tables/companies/attachments/co-fern.svg
@@ -106,3 +106,9 @@ a608508f21b6752a547c6f739b9ab932bac58c9d00ada842c3d9e949e6931128  shop.table/tab
 82246488e54f3d60a2fbfc6009d1e357c044aebc29b6e16bfa0601dd88d3ad9c  shop.table/tables/products/schema.json
 4e2c7ad36407e814164214851db29320974686b94c1a9eed032c3c27f9f727ec  shop.table/tables/products/views.json
 cbc4a4afe128948a415f87a72157578ed96747e09c4c1ea1ad2cdb3d053d5916  single-file/shop.table
+aeb29af916a9d18227bc0023a4bd79d7f351400a72ae7b76d4210ead1fd5a613  signups.table/meta.json
+db6486912489cb7331003a27658b747074914951f4c32b2c44e071803d79f400  signups.table/tables/signups/meta.json
+4e2f0356a86614d6fa4cf69680e9b65f9893d1402fd5e0692ca0e788a0da1055  signups.table/tables/signups/rows/0001.ndjson
+5b8da057a49692bf48d935f806ba5dbe06095ee628516f9201fef92316889abd  signups.table/tables/signups/schema.json
+b951a6f4cdcee35435be1404c840ef339fce3d2b44a7e350f82996d2aee62177  signups.table/tables/signups/views.json
+242af605b401e44a566f703e01330e3df43ef727865d8eba0ce83dee261e6fb1  single-file/signups.table
