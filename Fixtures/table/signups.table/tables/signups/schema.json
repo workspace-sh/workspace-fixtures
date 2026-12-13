@@ -1,0 +1,122 @@
+{
+  "fields": [
+    {
+      "id": "edo3uxkf5wfry",
+      "name": "name",
+      "type": "string",
+      "title": "Name",
+      "constraints": {
+        "required": true,
+        "maxLength": 80
+      }
+    },
+    {
+      "id": "aorkh5w1gdd37",
+      "name": "email",
+      "type": "string",
+      "title": "Email",
+      "format": "email",
+      "constraints": {
+        "required": true,
+        "unique": true
+      },
+      "x-tier": 1
+    },
+    {
+      "id": "7yfj9gjwqhktd",
+      "name": "platforms",
+      "type": "array",
+      "title": "Platforms",
+      "categories": [
+        {
+          "value": "mac",
+          "label": "Mac",
+          "color": "blue"
+        },
+        {
+          "value": "iphone",
+          "label": "iPhone",
+          "color": "indigo"
+        },
+        {
+          "value": "android",
+          "label": "Android",
+          "color": "green"
+        },
+        {
+          "value": "linux",
+          "label": "Linux",
+          "color": "orange"
+        },
+        {
+          "value": "web",
+          "label": "Web",
+          "color": "gray"
+        }
+      ]
+    },
+    {
+      "id": "xjsra8cdgjcmp",
+      "name": "team_size",
+      "type": "integer",
+      "title": "Team size",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 10000
+      }
+    },
+    {
+      "id": "ew7kgjqepfnz5",
+      "name": "uses_today",
+      "type": "string",
+      "title": "Uses today",
+      "constraints": {
+        "maxLength": 500
+      }
+    },
+    {
+      "id": "dgrtm6qo7ct8a",
+      "name": "newsletter",
+      "type": "boolean",
+      "title": "Newsletter"
+    },
+    {
+      "id": "nbhbjybtrepd4",
+      "name": "signed_up_at",
+      "type": "datetime",
+      "title": "Signed up"
+    },
+    {
+      "id": "q97o6x6pu759d",
+      "name": "status",
+      "type": "string",
+      "title": "Status",
+      "categories": [
+        {
+          "value": "new",
+          "label": "New",
+          "color": "gray"
+        },
+        {
+          "value": "invited",
+          "label": "Invited",
+          "color": "blue"
+        },
+        {
+          "value": "joined",
+          "label": "Joined",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "id": "5o9g8wdq79twr",
+      "name": "notes",
+      "type": "string",
+      "title": "Notes",
+      "description": "For the owners: never asked for.",
+      "x-tier": 1
+    }
+  ],
+  "schema-version": 1
+}

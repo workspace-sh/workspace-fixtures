@@ -4,7 +4,7 @@ The `.table` fixtures: the example tables every app and test opens, and large ta
 
 ## The example files
 
-`calendars.table`, `charts.table`, `crm.table`, `formula-errors.table`, `household-budget.table`, `library.table`, `projects.table`, `schema-errors.table` and `shop.table` are what table-file-format's tests read and what the web, Mac, iOS, Android and Linux demo apps open at launch. They're edited here, in a table-file-format checkout's `workspace-fixtures/` submodule, and committed to this repository first. table-file-format then moves its submodule to that commit.
+`calendars.table`, `charts.table`, `crm.table`, `formula-errors.table`, `household-budget.table`, `library.table`, `projects.table`, `schema-errors.table`, `shop.table` and `signups.table` are what table-file-format's tests read and what the web, Mac, iOS, Android and Linux demo apps open at launch. They're edited here, in a table-file-format checkout's `workspace-fixtures/` submodule, and committed to this repository first. table-file-format then moves its submodule to that commit.
 
 | File | Tables | What it exercises |
 |---|---|---|
@@ -17,6 +17,7 @@ The `.table` fixtures: the example tables every app and test opens, and large ta
 | `projects.table` | projects, tasks | row pages (`bodies/`), a choice list, grouping, every layout |
 | `schema-errors.table` | problems, people | a table that breaks its schema and still opens: one row for each way it can (table-file-format SPEC section 9), each saying what is wrong in its Problem column, and the reader's diagnostics (lines it can't read, a merge conflict, `cells/` lines it keeps, a malformed `meta.json`, a folder that isn't a table) and the optional warnings |
 | `shop.table` | orders, customers, products, lines | four linked tables, formulas across tables, grouping, totals |
+| `signups.table` | signups | a form and the audiences a view can have (table-file-format D69): every entry for the owners, a members' view that leaves out two columns, and a form with every setting a form has. Nothing in it is encrypted |
 
 **After editing an example**, write its single file and `CHECKSUMS` again from a table-file-format checkout:
 
