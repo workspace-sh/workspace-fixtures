@@ -1,0 +1,12 @@
+{
+  "format": "table",
+  "formatVersion": 3,
+  "title": "Sign-ups",
+  "tables": [
+    "signups"
+  ],
+  "description": "A form, and three views of what it collects: the owners', the members' and the form itself. Nothing in this example is encrypted.",
+  "created_at": "2026-12-13T00:00:00Z",
+  "modified_at": "2026-12-13T00:00:00Z",
+  "generator": "table-file-format fixture"
+}

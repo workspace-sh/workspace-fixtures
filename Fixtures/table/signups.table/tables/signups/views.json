@@ -1,0 +1,101 @@
+[
+  {
+    "id": "t9hm43aw4w4e9",
+    "name": "All sign-ups",
+    "layout": "table",
+    "audience": "owners",
+    "sort": [
+      {
+        "field": "signed_up_at",
+        "direction": "desc"
+      }
+    ]
+  },
+  {
+    "id": "adm31zauk98sg",
+    "name": "Progress",
+    "layout": "table",
+    "audience": "members",
+    "fields": [
+      "name",
+      "platforms",
+      "team_size",
+      "signed_up_at",
+      "status"
+    ],
+    "sort": [
+      {
+        "field": "signed_up_at",
+        "direction": "desc"
+      }
+    ]
+  },
+  {
+    "id": "6ukc6eci5u1cn",
+    "name": "Sign up",
+    "layout": "form",
+    "audience": "link",
+    "fields": [
+      "name",
+      "email",
+      "platforms",
+      "team_size",
+      "uses_today",
+      "newsletter"
+    ],
+    "form": {
+      "title": "Join the alpha",
+      "description": "We'll write when there's a place for you. It usually takes **a week or two**.",
+      "questions": {
+        "name": {
+          "label": "Your name",
+          "autocomplete": "name"
+        },
+        "email": {
+          "help": "We'll only use this to write to you about the alpha.",
+          "autocomplete": "email"
+        },
+        "platforms": {
+          "label": "Where would you use it?",
+          "help": "Choose as many as you like.",
+          "required": true
+        },
+        "team_size": {
+          "label": "How many of you are there?"
+        },
+        "uses_today": {
+          "label": "What do you use today to share files?"
+        },
+        "newsletter": {
+          "label": "Send me news now and then"
+        }
+      },
+      "max_per_person": 1,
+      "closes": "2099-12-31T23:59:59Z",
+      "consent": "I agree to be written to about the alpha.",
+      "confirmation": "Thank you. You're on the list.",
+      "time_field": "signed_up_at",
+      "retain": "P10Y",
+      "hold": [
+        {
+          "filter": [
+            {
+              "field": "uses_today",
+              "operator": "contains",
+              "value": "://"
+            }
+          ]
+        },
+        {
+          "filter": [
+            {
+              "field": "name",
+              "operator": "contains",
+              "value": "://"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
