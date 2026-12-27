@@ -1,0 +1,3 @@
+{:id :guide/opened
+ :on :open
+ :fn (fn [_ env ctx] {:keep (env/now)})}

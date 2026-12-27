@@ -1,6 +1,6 @@
 # Templates
 
-How a kept value looks: formatted text, lists, tables and table columns, made by the EDN templates specified in workspace-protocol's `docs/actions/templates.md`. Opening one fills in its values, so copy a file again to start afresh. Only `Actions Guide.md` asks for anything: to read the two files beside it, and one website.
+How a kept value looks: formatted text, lists, tables and table columns, made by the EDN templates specified in workspace-protocol's `docs/actions/templates.md`. Opening one fills in its values, so copy a file again to start afresh. Each document's actions are in the folder beside it, `Name.assets/`: copy both. Only `Actions Guide.md` asks for anything: to read the two files beside it, and one website.
 
 | Fixture | What it has |
 |---|---|

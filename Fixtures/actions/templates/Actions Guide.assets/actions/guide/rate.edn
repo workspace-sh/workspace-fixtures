@@ -1,0 +1,3 @@
+{:id :guide/rate
+ :on :open
+ :fn (fn [{:keys [City rate]}] {:keep (str City " at " rate)})}

@@ -1,0 +1,3 @@
+{:id :trip/typo
+ :on :open
+ :fn (fn [] {:keep (cuont [1 2 3])})}

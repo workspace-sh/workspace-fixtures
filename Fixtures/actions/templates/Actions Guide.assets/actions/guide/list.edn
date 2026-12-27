@@ -1,0 +1,4 @@
+{:id :guide/list
+ :on :open
+ :as [:ul value]
+ :fn (fn [] {:keep ["Passport" "Charger" "Rain jacket"]})}

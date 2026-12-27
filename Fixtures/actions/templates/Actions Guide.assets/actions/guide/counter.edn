@@ -1,0 +1,4 @@
+{:id :guide/counter
+ :on :tap
+ :fn (fn [_ env ctx]
+       {:keep (+ 1 (or (parse-number (or (:last ctx) "0")) 0))})}

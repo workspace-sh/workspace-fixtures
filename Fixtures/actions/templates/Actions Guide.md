@@ -14,7 +14,7 @@ You need to know roughly what code looks like. You don't need to know any partic
 | Label | What's below it |
 |---|---|
 | **◇ Code for your text** | Something to copy. Nothing in it runs |
-| **◇ Code for an action** | The action that does the work, shown to read. The real one is hidden at the end of this document |
+| **◇ Code for an action** | The action that does the work, shown to read. The real one is a file in this document's `Actions Guide.assets` folder |
 | **◇ Code for a template** | Only the template, to read |
 | **▸ Live** | A real value, filled in when you opened this. Most have a grey tint |
 
@@ -81,7 +81,7 @@ Not yet: splitting text, math, footnotes, embeds, and running in canvas and tabl
 ## How it works, in five lines
 
 1. You open a document.
-2. Workspace finds the actions in its comments.
+2. Workspace reads its actions, each a file in the document's assets folder.
 3. It runs the ones that are due, and asks before any that reach outside.
 4. Each one's result is written between its markers.
 5. The document is saved, if anything in it changed.
@@ -97,24 +97,26 @@ Not yet: splitting text, math, footnotes, embeds, and running in canvas and tabl
 | **Marker** | The note that says which text is the value | The cell |
 | **Template** | How the value should look | The cell's format |
 
-Markers and actions are written inside HTML comments, `<!-- like this -->`. Markdown has always hidden those, so every other app shows your document as an ordinary document.
+Markers are written inside HTML comments, `<!-- like this -->`. Markdown has always hidden those, so every other app shows your document as an ordinary document. Actions aren't in the text at all: each is a file of its own, in the assets folder beside the document.
 
 ## Step 1. A number that fills itself in
 
 **You want** a head count that looks after itself.
 
-**You write** this sentence, and this comment anywhere below it:
+**You write** this sentence:
 
 **◇ Code for your text**
 
 ```markdown
 There are <!--[kept trip/people]-->?<!--[kept/end]--> of us going.
+```
 
-<!--action
+And this action, in the file `actions/trip/people.edn` in the document's assets folder:
+
+```clojure
 {:id :trip/people
  :on :open
  :fn (fn [] {:keep 4})}
--->
 ```
 
 **▸ Live**
@@ -131,7 +133,7 @@ There are <!--[kept trip/people :at #inst "2026-11-29T19:30:00Z"]-->4<!--[kept/e
 </details>
 
 > [!NOTE]
-> **Why it works.** The two markers are like a pair of brackets around the value. The first says who fills it: `trip/people`. The comment below is the action with that name. When the document opened, the action ran, gave 4, and 4 replaced the `?`.
+> **Why it works.** The two markers are like a pair of brackets around the value. The first says who fills it: `trip/people`. The file is the action with that name. When the document opened, the action ran, gave 4, and 4 replaced the `?`.
 
 The 4 is now really in the file. Open it in any other app and it says "There are 4 of us going".
 
@@ -698,15 +700,17 @@ You're asked once for each document, on each device. Your choice isn't shared wi
 
 ```markdown
 Some text <!--[kept NAME {INPUTS} :as TEMPLATE]-->value<!--[kept/end]--> more text.
+```
 
-<!--action
+`actions/NAME.edn`, in the document's assets folder:
+
+```clojure
 {:id :NAME
  :on WHEN
  :fresh HOW-LONG
  :needs WHAT-IT-MAY-REACH
  :as TEMPLATE
  :fn (fn [request env ctx] {:keep RESULT})}
--->
 ```
 
 Only `:id` and `:fn` are required. Everything else is one of the steps above.
@@ -746,9 +750,9 @@ Every result and message in these tables came from running it.
 | A pair of markers | `<!--[kept name]-->value<!--[kept/end]-->` | A value in a line, or on lines of its own |
 | A closing marker | `value<!--[kept/end name]-->` | A value that starts its line |
 | A column's marker | `<!--[kept name :column "Cost"]-->` | Cells of the table above |
-| An action | `<!--action {...} -->` | The code |
+| An action | `actions/name.edn`, in the document's assets folder | The code |
 
-Take `<!--` and `-->` off a marker and what's left is EDN. An action's comment is the word `action` and an EDN map.
+Take `<!--` and `-->` off a marker and what's left is EDN. An action's file is an EDN map.
 
 `trip/people` is written without a colon in a marker, and with one, `:trip/people`, as an action's `:id`.
 
@@ -929,16 +933,7 @@ It can take its inputs apart as they arrive:
 
 ### Where it goes
 
-Anywhere a comment can: usually at the end. In a list, indent it under an item:
-
-- Book a taxi
-  <!--action {:id :guide/indented :on :open :fn (fn [] {:keep "found, in a list"})} -->
-
-**▸ Live**
-
-- This list is still one list: <!--[kept guide/indented]-->not yet<!--[kept/end]-->
-
-[Reference 18](#18-mistakes-in-writing) says what happens elsewhere.
+In a file of its own, named for the action: `trip/people` is `actions/trip/people.edn` in the document's assets folder. For this document that's `Actions Guide.assets`; in a TextBundle it's `assets`. Copy the folder with the document, or the values stop updating.
 
 [Contents](#contents) · [All references](#part-two-the-reference)
 
@@ -2390,8 +2385,6 @@ One mistake never stops the rest of the document.
 | A value in code | It's text: nothing runs |
 | A value in a link's address | The link breaks |
 | A pair first on a line | That line loses its formatting in every app, until its next run makes it the start-of-line kind |
-| An action between a table's rows | The table ends there |
-| An action between a paragraph's lines | It's two paragraphs |
 | An action first on a line of text | That line loses its formatting |
 | An action between bullets, not indented | The list splits in two |
 | A blank line in an action inside a sentence | The action's text shows |
@@ -2506,267 +2499,3 @@ Kept through a run, though nothing here knows it: <!--[kept guide/people :later 
 Linux runs an earlier version of this, and the Mac and Android run none.
 
 [Contents](#contents) · [All references](#part-two-the-reference)
-<!--action
-{:id :trip/cost
- :on :open
- :fn (fn [{:keys [items]} env ctx]
-       {:keep (env/format :currency (sum items))})}
--->
-
-<!--action
-{:id :trip/now
- :on :tap
- :fn (fn [_ env ctx] {:keep (str "checked at " (env/now))})}
--->
-
-<!--action
-{:id :trip/fresh
- :on :open
- :fresh {:minutes 2}
- :fn (fn [_ env ctx] {:keep (env/now)})}
--->
-
-<!--action
-{:id :trip/hotel
- :on :open
- :fn (fn [] {:keep {:name "The Harbour" :web "https://example.org/harbour"
-                    :price "€420" :rooms 3}})}
--->
-
-<!--action
-{:id :trip/inn
- :on :open
- :as {:default [:a {:href web} name]
-      :price   [:strong price]}
- :fn (fn [] {:keep {:name "The Old Inn" :web "https://example.org/inn" :price "€310"}})}
--->
-
-<!--action
-{:id :trip/packing
- :on :open
- :as [:ul (for [i items]
-            [:li [:strong (:name i)] ", " (:kg i) " kg"])]
- :fn (fn [] {:keep {:items [{:name "Passport" :kg 0.1}
-                            {:name "Suitcase" :kg 12}
-                            {:name "Camera" :kg 1.4}]}})}
--->
-
-<!--action
-{:id :trip/stay
- :on :open
- :fn (fn [{:keys [Nights]} env ctx]
-       {:keep (env/format :currency (* 42 (parse-number Nights)))})}
--->
-
-<!--action
-{:id :trip/file
- :on [:change "Packing.txt"]
- :needs {:read ["Packing.txt"]}
- :fn (fn [_ env ctx] {:keep (env/read "Packing.txt")})}
--->
-
-<!--action
-{:id :trip/place
- :on :open
- :fresh {:days 1}
- :needs {:fetch ["nominatim.openstreetmap.org"]}
- :as [:span lat ", " lon]
- :fn (fn [{:keys [q]} env ctx]
-       (let [found (env/fetch "https://nominatim.openstreetmap.org/search"
-                              {:q q :format "json" :limit 1})
-             r (first found)]
-         {:keep {:lat (:lat r) :lon (:lon r)}}))}
--->
-
-<!--action
-{:id :trip/counter
- :on :tap
- :fn (fn [_ env ctx]
-       {:keep (+ 1 (or (parse-number (or (:last ctx) "0")) 0))})}
--->
-
-<!--action
-{:id :trip/live
- :on :open
- :fn (fn [_ env ctx]
-       {:keep "what the file says" :show "what only you see"})}
--->
-
-<!--action
-{:id :trip/typo
- :on :open
- :fn (fn [] {:keep (cuont [1 2 3])})}
--->
-
-<!--action
-{:id :trip/people
- :on :open
- :fn (fn [] {:keep 4})}
--->
-
-<!--action
-{:id :guide/people
- :on :open
- :fn (fn [] {:keep 42})}
--->
-
-<!--action
-{:id :guide/cost
- :on :open
- :fn (fn [{:keys [items]} env ctx]
-       {:keep (env/format :currency (sum items))})}
--->
-
-<!--action
-{:id :guide/list
- :on :open
- :as [:ul value]
- :fn (fn [] {:keep ["Passport" "Charger" "Rain jacket"]})}
--->
-
-<!--action
-{:id :guide/rooms
- :on :open
- :fn (fn [] {:keep 7})}
--->
-
-<!--action
-{:id :guide/opened
- :on :open
- :fn (fn [_ env ctx] {:keep (env/now)})}
--->
-
-<!--action
-{:id :guide/tapped
- :on :tap
- :fn (fn [_ env ctx] {:keep (str "tapped at " (env/now))})}
--->
-
-<!--action
-{:id :guide/untold
- :fn (fn [_ env ctx] {:keep (str "also a tap, at " (env/now))})}
--->
-
-<!--action
-{:id :guide/minute
- :on [:cron "* * * * *"]
- :fn (fn [_ env ctx] {:keep (env/now)})}
--->
-
-<!--action
-{:id :guide/once
- :on [:at "2027-01-01T00:00:00+00:00[Europe/London]"]
- :fn (fn [] {:keep "Happy new year"})}
--->
-
-<!--action
-{:id :guide/fresh
- :on :open
- :fresh {:minutes 2}
- :fn (fn [_ env ctx] {:keep (env/now)})}
--->
-
-<!--action
-{:id :guide/both
- :on :open
- :fn (fn [] {:keep "this is saved"
-             :show "only your screen says this"})}
--->
-
-<!--action
-{:id :guide/address
- :on :open
- :fn (fn [] {:keep "12 *High* Street\nDublin\n# not a heading"})}
--->
-
-<!--action
-{:id :guide/packing
- :on [:change "Packing.txt"]
- :needs {:read ["Packing.txt"]}
- :fn (fn [_ env ctx] {:keep (env/read "Packing.txt")})}
--->
-
-<!--action
-{:id :guide/budget
- :on [:change "Budget.table"]
- :needs {:read ["Budget.table"]}
- :as [:span [:strong total] " in " [:em n " rows"]]
- :fn (fn [_ env ctx]
-       (let [rows (:rows (env/read "Budget.table"))]
-         {:keep {:total (env/format :currency (sum (map :amount rows)))
-                 :n (count rows)}}))}
--->
-
-<!--action
-{:id :guide/place
- :on :open
- :fresh {:days 1}
- :needs {:fetch ["nominatim.openstreetmap.org"]}
- :as {:default [:span lat ", " lon]
-      :link    [:a {:href map} name]}
- :fn (fn [{:keys [q]} env ctx]
-       (let [r (first (env/fetch "https://nominatim.openstreetmap.org/search"
-                                 {:q q :format "json" :limit 1}))]
-         {:keep {:name q :lat (:lat r) :lon (:lon r)
-                 :map (str "https://www.openstreetmap.org/?mlat=" (:lat r) "&mlon=" (:lon r))}}))}
--->
-
-<!--action
-{:id :guide/ctx
- :on :open
- :fn (fn [_ env ctx]
-       {:keep (str (:trigger ctx) " " (:action ctx) " " (:place ctx) " " (:locale ctx))})}
--->
-
-<!--action
-{:id :guide/counter
- :on :tap
- :fn (fn [_ env ctx]
-       {:keep (+ 1 (or (parse-number (or (:last ctx) "0")) 0))})}
--->
-
-<!--action
-{:id :guide/hotel
- :on :open
- :as {:default [:a {:href web} name]
-      :price   [:strong price]}
- :fn (fn [] {:keep {:name "The Harbour" :web "https://example.org/harbour"
-                    :price "€420" :rooms 3}})}
--->
-
-<!--action
-{:id :guide/stay
- :on :open
- :fn (fn [{:keys [Nights]} env ctx]
-       {:keep (env/format :currency (* 42 (parse-number Nights)))})}
--->
-
-<!--action
-{:id :guide/rate
- :on :open
- :fn (fn [{:keys [City rate]}] {:keep (str City " at " rate)})}
--->
-
-<!--action
-{:id :guide/typo
- :on :open
- :fn (fn [_ env ctx] {:keep (cuont [1 2 3])})}
--->
-
-<!--action
-{:id :guide/sum
- :on :open
- :fn (fn [_ env ctx] {:keep (+ 1 "a")})}
--->
-
-<!--action
-{:id :guide/spin
- :on :open
- :fn (fn [_ env ctx] {:keep (reduce + (range 100000000))})}
--->
-
-<!--action
-{:id :guide/ask
- :on :open
- :fn (fn [_ env ctx] {:keep (env/read "Secret.txt")})}
--->

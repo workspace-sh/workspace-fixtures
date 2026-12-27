@@ -1,0 +1,1 @@
+{:id :text/fence :on :open :fn (fn [] {:keep "before\n\n```\nafter"})}

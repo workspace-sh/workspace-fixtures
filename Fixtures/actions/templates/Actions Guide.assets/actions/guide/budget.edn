@@ -1,0 +1,8 @@
+{:id :guide/budget
+ :on [:change "Budget.table"]
+ :needs {:read ["Budget.table"]}
+ :as [:span [:strong total] " in " [:em n " rows"]]
+ :fn (fn [_ env ctx]
+       (let [rows (:rows (env/read "Budget.table"))]
+         {:keep {:total (env/format :currency (sum (map :amount rows)))
+                 :n (count rows)}}))}

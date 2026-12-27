@@ -51,16 +51,3 @@ Packing list: <!--[kept trip/items :as [:ul (map :name items)]]--><!--[kept/end]
 <!--[kept/end]-->
 
 The end: this line is ordinary text, and nothing above should have changed it.
-
-<!--action
-{:id :trip/items :on :open
- :fn (fn [request env ctx] {:keep {:items [{:name "Passport" :kg 0.1 :packed true} {:name "Suitcase" :kg 12 :packed false} {:name "Camera" :kg 1.4 :packed false}]}})}
--->
-
-<!--action
-{:id :trip/plan :on :open
- :as [:ul (for [d days] [:li [:strong (:city d)] [:ul (:todo d)]])]
- :fn (fn [request env ctx]
-       {:keep {:days [{:city "Dublin" :todo ["Book of Kells" "Howth"]}
-                      {:city "Rome" :todo ["Pantheon"]}]}})}
--->

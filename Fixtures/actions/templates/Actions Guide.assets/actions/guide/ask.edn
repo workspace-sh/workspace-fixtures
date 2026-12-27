@@ -1,0 +1,3 @@
+{:id :guide/ask
+ :on :open
+ :fn (fn [_ env ctx] {:keep (env/read "Secret.txt")})}

@@ -1,0 +1,4 @@
+{:id :trip/hotel
+ :on :open
+ :fn (fn [] {:keep {:name "The Harbour" :web "https://example.org/harbour"
+                    :price "€420" :rooms 3}})}

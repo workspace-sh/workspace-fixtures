@@ -1,0 +1,5 @@
+{:id :demo/budget :on [:change "Budget.table"]
+ :needs {:read ["Budget.table"]}
+ :fn (fn [_ env ctx]
+       (let [t (env/read "Budget.table")]
+         {:keep (str (env/format :currency (sum (map (fn [r] (get r :amount)) (get t :rows)))) " in " (count (get t :rows)) " rows · read at " (env/now))}))}

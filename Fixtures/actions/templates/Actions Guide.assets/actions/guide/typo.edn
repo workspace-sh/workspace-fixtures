@@ -1,0 +1,3 @@
+{:id :guide/typo
+ :on :open
+ :fn (fn [_ env ctx] {:keep (cuont [1 2 3])})}

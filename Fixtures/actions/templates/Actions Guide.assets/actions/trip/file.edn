@@ -1,0 +1,4 @@
+{:id :trip/file
+ :on [:change "Packing.txt"]
+ :needs {:read ["Packing.txt"]}
+ :fn (fn [_ env ctx] {:keep (env/read "Packing.txt")})}

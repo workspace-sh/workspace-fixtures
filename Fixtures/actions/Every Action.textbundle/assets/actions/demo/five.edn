@@ -1,0 +1,2 @@
+{:id :demo/five :on [:cron {:minute "*/5"} :tz "Europe/London"]
+ :fn (fn [_ env ctx] {:keep (str "ticked at " (env/now))})}

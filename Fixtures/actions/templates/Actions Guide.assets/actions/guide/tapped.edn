@@ -1,0 +1,3 @@
+{:id :guide/tapped
+ :on :tap
+ :fn (fn [_ env ctx] {:keep (str "tapped at " (env/now))})}

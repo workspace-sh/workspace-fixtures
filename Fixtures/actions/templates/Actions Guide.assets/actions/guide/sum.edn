@@ -1,0 +1,3 @@
+{:id :guide/sum
+ :on :open
+ :fn (fn [_ env ctx] {:keep (+ 1 "a")})}

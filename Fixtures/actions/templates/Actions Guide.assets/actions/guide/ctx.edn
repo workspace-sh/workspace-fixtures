@@ -1,0 +1,4 @@
+{:id :guide/ctx
+ :on :open
+ :fn (fn [_ env ctx]
+       {:keep (str (:trigger ctx) " " (:action ctx) " " (:place ctx) " " (:locale ctx))})}

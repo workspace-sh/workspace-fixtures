@@ -1,0 +1,11 @@
+{:id :guide/place
+ :on :open
+ :fresh {:days 1}
+ :needs {:fetch ["nominatim.openstreetmap.org"]}
+ :as {:default [:span lat ", " lon]
+      :link    [:a {:href map} name]}
+ :fn (fn [{:keys [q]} env ctx]
+       (let [r (first (env/fetch "https://nominatim.openstreetmap.org/search"
+                                 {:q q :format "json" :limit 1}))]
+         {:keep {:name q :lat (:lat r) :lon (:lon r)
+                 :map (str "https://www.openstreetmap.org/?mlat=" (:lat r) "&mlon=" (:lon r))}}))}

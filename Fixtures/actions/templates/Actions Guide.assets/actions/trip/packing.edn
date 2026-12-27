@@ -1,0 +1,7 @@
+{:id :trip/packing
+ :on :open
+ :as [:ul (for [i items]
+            [:li [:strong (:name i)] ", " (:kg i) " kg"])]
+ :fn (fn [] {:keep {:items [{:name "Passport" :kg 0.1}
+                            {:name "Suitcase" :kg 12}
+                            {:name "Camera" :kg 1.4}]}})}

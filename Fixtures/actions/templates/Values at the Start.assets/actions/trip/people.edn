@@ -1,0 +1,2 @@
+{:id :trip/people :on :open
+ :fn (fn [] {:keep 42})}
