@@ -1,0 +1,5 @@
+{:id :trip/inn
+ :on :open
+ :as {:default [:a {:href web} name]
+      :price   [:strong price]}
+ :fn (fn [] {:keep {:name "The Old Inn" :web "https://example.org/inn" :price "€310"}})}

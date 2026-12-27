@@ -3,7 +3,8 @@
 
 Actions are specified in workspace-protocol's docs/actions/ (reference.md
 names every trigger, request and result; in-files.md says where each format
-keeps them). This writes one document that uses all of them, the same as a
+keeps them). A Markdown document's actions are files in its assets folder,
+and its text holds only the markers. This writes one document that uses all of them, the same as a
 TextBundle and a TextPack, a JSON Canvas and a .table, and the files they
 read. Each value says when it last ran, so whether an action ran can be seen
 at a glance.
@@ -15,6 +16,7 @@ on every run (the TextPack's dates are fixed).
 """
 
 import json
+import re
 import shutil
 import zipfile
 from pathlib import Path
@@ -26,9 +28,11 @@ OUT = ROOT / "Fixtures" / "actions"
 ZIP_TIME = (2026, 11, 28, 0, 0, 0)
 
 
-def action(edn: str) -> str:
-    """An action block, as a Markdown document holds one."""
-    return f"<!--action\n{edn.strip()}\n-->"
+def write_actions(assets: Path, defs: list[str]) -> None:
+    """Each action as a file, `actions/<id>.edn`, in the document's assets folder."""
+    for edn in defs:
+        name = re.search(r":id :([^\s}]+)", edn).group(1)
+        write(assets / "actions" / f"{name}.edn", edn.strip())
 
 
 def kept(ref: str, shown: str) -> str:
@@ -152,7 +156,8 @@ Total: <!--[kept demo/total {:items [1 2]}]-->?<!--[kept/end]-->
 And inline: `<!--[kept demo/opened]-->not run<!--[kept/end]-->`."""
 
 
-def document(title: str, in_bundle: bool) -> str:
+def document(title: str, in_bundle: bool) -> tuple[str, list[str]]:
+    """The document's text, which holds only the markers, and its actions."""
     parts = [
         f"# {title}",
         "Every kind of action Workspace runs, one section each. Every value says when it last ran, so it's clear whether its action ran. "
@@ -166,8 +171,7 @@ def document(title: str, in_bundle: bool) -> str:
             parts.extend(f"{label}: {place}" for label, place in s["places"])
             defs.extend(s["actions"])
     parts.append(CODE_SECTION)
-    parts.extend(action(d) for d in defs)
-    return "\n\n".join(parts) + "\n"
+    return "\n\n".join(parts) + "\n", defs
 
 
 def canvas() -> dict:
@@ -272,7 +276,9 @@ def main() -> None:
     for f in OUT.iterdir():
         if f.name not in ("README.md", "templates"):
             shutil.rmtree(f) if f.is_dir() else f.unlink()
-    write(OUT / "Every Action.md", document("Every Action", in_bundle=False))
+    text, defs = document("Every Action", in_bundle=False)
+    write(OUT / "Every Action.md", text)
+    write_actions(OUT / "Every Action.assets", defs)
     # One line and no newline at its end: an action keeps what it reads as it is, and a newline would split the line it's kept in.
     write(OUT / "Packing.txt", "passport, charger, rain jacket")
     budget(OUT / "Budget.table")
@@ -280,7 +286,9 @@ def main() -> None:
     table(OUT / "Every Action.table")
     bundle = OUT / "Every Action.textbundle"
     write(bundle / "info.json", json.dumps({"version": 2, "type": "net.daringfireball.markdown"}, indent=2) + "\n")
-    write(bundle / "text.md", document("Every Action, in a TextBundle", in_bundle=True))
+    text, defs = document("Every Action, in a TextBundle", in_bundle=True)
+    write(bundle / "text.md", text)
+    write_actions(bundle / "assets", defs)
     textpack(bundle, OUT / "Every Action.textpack")
     print(f"wrote {OUT.relative_to(ROOT)}")
 

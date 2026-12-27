@@ -25,27 +25,3 @@ Each value below contains Markdown. It should show exactly as written, with no h
 **In a sentence:** it says <!--[kept text/marks]-->...<!--[kept/end]--> here.
 
 This last one still updates: <!--[kept text/last]-->not yet<!--[kept/end]-->
-
-<!--action
-{:id :text/address :on :open :fn (fn [] {:keep "12 High Street\nDublin\nIreland"})}
--->
-
-<!--action
-{:id :text/list :on :open :fn (fn [] {:keep "- passport\n- charger"})}
--->
-
-<!--action
-{:id :text/heading :on :open :fn (fn [] {:keep "# Not a heading"})}
--->
-
-<!--action
-{:id :text/marks :on :open :fn (fn [] {:keep "*not bold* [not a link](https://example.org) ![](x.png)"})}
--->
-
-<!--action
-{:id :text/fence :on :open :fn (fn [] {:keep "before\n\n```\nafter"})}
--->
-
-<!--action
-{:id :text/last :on :open :fn (fn [] {:keep "yes, it updated"})}
--->

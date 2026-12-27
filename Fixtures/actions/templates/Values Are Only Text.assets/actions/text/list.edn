@@ -1,0 +1,1 @@
+{:id :text/list :on :open :fn (fn [] {:keep "- passport\n- charger"})}

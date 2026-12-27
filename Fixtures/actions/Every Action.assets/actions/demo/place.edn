@@ -1,0 +1,5 @@
+{:id :demo/place :on :open
+ :needs {:fetch ["nominatim.openstreetmap.org"]}
+ :fn (fn [{:keys [q]} env ctx]
+       (let [r (first (env/fetch "https://nominatim.openstreetmap.org/search" {:q q :format "json" :limit 1}))]
+         {:keep (str (get r :lat) ", " (get r :lon) " · fetched at " (env/now))}))}

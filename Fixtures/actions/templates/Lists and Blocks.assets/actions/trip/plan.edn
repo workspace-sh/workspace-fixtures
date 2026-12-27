@@ -1,0 +1,5 @@
+{:id :trip/plan :on :open
+ :as [:ul (for [d days] [:li [:strong (:city d)] [:ul (:todo d)]])]
+ :fn (fn [request env ctx]
+       {:keep {:days [{:city "Dublin" :todo ["Book of Kells" "Howth"]}
+                      {:city "Rome" :todo ["Pantheon"]}]}})}

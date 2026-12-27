@@ -1,0 +1,2 @@
+{:id :fmt/text :on :open
+ :fn (fn [request env ctx] {:keep "*stars* and [brackets](x)"})}

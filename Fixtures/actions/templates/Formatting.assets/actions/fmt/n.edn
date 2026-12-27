@@ -1,0 +1,2 @@
+{:id :fmt/n :on :open
+ :fn (fn [request env ctx] {:keep 42})}

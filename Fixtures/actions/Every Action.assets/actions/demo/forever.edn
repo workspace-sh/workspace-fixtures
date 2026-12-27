@@ -1,0 +1,2 @@
+{:id :demo/forever :on :open
+ :fn (fn [_ env ctx] {:keep (str (reduce + (range 100000000)))})}

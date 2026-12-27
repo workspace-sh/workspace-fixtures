@@ -1,0 +1,3 @@
+{:id :guide/rooms
+ :on :open
+ :fn (fn [] {:keep 7})}

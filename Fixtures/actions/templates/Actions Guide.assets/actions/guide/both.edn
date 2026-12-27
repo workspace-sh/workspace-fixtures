@@ -1,0 +1,4 @@
+{:id :guide/both
+ :on :open
+ :fn (fn [] {:keep "this is saved"
+             :show "only your screen says this"})}

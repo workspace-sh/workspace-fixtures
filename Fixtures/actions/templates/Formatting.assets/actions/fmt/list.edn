@@ -1,0 +1,2 @@
+{:id :fmt/list :on :open
+ :fn (fn [request env ctx] {:keep ["passport" "charger" "rain jacket"]})}

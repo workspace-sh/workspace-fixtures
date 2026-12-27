@@ -1,0 +1,2 @@
+{:id :demo/both :on :open
+ :fn (fn [_ env ctx] {:keep (str "kept at " (env/now)) :show (str "shown at " (env/now))})}

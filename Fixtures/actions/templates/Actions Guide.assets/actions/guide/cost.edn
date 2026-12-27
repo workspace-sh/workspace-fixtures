@@ -1,0 +1,4 @@
+{:id :guide/cost
+ :on :open
+ :fn (fn [{:keys [items]} env ctx]
+       {:keep (env/format :currency (sum items))})}

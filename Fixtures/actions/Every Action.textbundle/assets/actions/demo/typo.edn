@@ -1,0 +1,2 @@
+{:id :demo/typo :on :open
+ :fn (fn [{:keys [items]} env ctx] {:keep (str (cuont items) " items")})}

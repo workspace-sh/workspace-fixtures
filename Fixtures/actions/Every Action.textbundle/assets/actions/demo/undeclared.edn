@@ -1,0 +1,3 @@
+{:id :demo/undeclared :on :open
+ :needs {:fetch ["example.org"]}
+ :fn (fn [_ env ctx] {:keep (str (env/fetch "https://example.com/") " · fetched at " (env/now))})}

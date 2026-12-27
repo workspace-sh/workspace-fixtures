@@ -1,0 +1,2 @@
+{:id :trip/items :on :open
+ :fn (fn [request env ctx] {:keep {:items [{:name "Passport" :kg 0.1 :packed true} {:name "Suitcase" :kg 12 :packed false} {:name "Camera" :kg 1.4 :packed false}]}})}

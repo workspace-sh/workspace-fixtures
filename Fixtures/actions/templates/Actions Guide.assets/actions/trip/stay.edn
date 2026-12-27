@@ -1,0 +1,4 @@
+{:id :trip/stay
+ :on :open
+ :fn (fn [{:keys [Nights]} env ctx]
+       {:keep (env/format :currency (* 42 (parse-number Nights)))})}

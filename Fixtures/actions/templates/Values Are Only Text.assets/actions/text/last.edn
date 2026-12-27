@@ -1,0 +1,1 @@
+{:id :text/last :on :open :fn (fn [] {:keep "yes, it updated"})}

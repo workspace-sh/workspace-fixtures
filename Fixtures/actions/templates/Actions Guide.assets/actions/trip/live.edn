@@ -1,0 +1,4 @@
+{:id :trip/live
+ :on :open
+ :fn (fn [_ env ctx]
+       {:keep "what the file says" :show "what only you see"})}

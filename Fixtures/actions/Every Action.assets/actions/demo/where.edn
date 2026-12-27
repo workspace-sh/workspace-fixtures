@@ -1,0 +1,3 @@
+{:id :demo/where :on :open
+ :needs {:locate true}
+ :fn (fn [_ env ctx] {:keep (str (env/locate) " · located at " (env/now))})}

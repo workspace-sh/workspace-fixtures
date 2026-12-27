@@ -1,0 +1,2 @@
+{:id :trip/total :on :open
+ :fn (fn [request env ctx] {:keep 184})}

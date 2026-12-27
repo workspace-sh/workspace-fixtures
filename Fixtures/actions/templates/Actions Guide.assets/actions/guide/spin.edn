@@ -1,0 +1,3 @@
+{:id :guide/spin
+ :on :open
+ :fn (fn [_ env ctx] {:keep (reduce + (range 100000000))})}

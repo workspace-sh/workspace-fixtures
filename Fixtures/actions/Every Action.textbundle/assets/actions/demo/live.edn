@@ -1,0 +1,2 @@
+{:id :demo/live :on [:cron "* * * * *"]
+ :fn (fn [_ env ctx] {:show (str "live at " (env/now))})}

@@ -1,0 +1,3 @@
+{:id :guide/address
+ :on :open
+ :fn (fn [] {:keep "12 *High* Street\nDublin\n# not a heading"})}

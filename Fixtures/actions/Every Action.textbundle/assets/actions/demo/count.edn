@@ -1,0 +1,3 @@
+{:id :demo/count :on :open
+ :fn (fn [{:keys [items]} env ctx]
+       {:keep (str (env/format :number (sum items)) " from " (count items) " numbers · ran at " (env/now))})}

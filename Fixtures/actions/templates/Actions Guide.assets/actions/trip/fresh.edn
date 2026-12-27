@@ -1,0 +1,4 @@
+{:id :trip/fresh
+ :on :open
+ :fresh {:minutes 2}
+ :fn (fn [_ env ctx] {:keep (env/now)})}

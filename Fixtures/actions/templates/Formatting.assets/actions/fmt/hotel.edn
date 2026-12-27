@@ -1,0 +1,5 @@
+{:id :fmt/hotel :on :open
+ :as {:default [:a {:href web} name]
+      :price   [:strong price]}
+ :fn (fn [request env ctx]
+       {:keep {:name "The Harbour" :web "https://example.org/harbour" :price "€420" :rooms 3}})}

@@ -1,0 +1,3 @@
+{:id :demo/canvas :on [:change "Every Action.canvas"]
+ :needs {:read ["Every Action.canvas"]}
+ :fn (fn [_ env ctx] {:keep (str (count (get (env/read "Every Action.canvas") :nodes)) " nodes · read at " (env/now))})}

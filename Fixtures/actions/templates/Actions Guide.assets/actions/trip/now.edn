@@ -1,0 +1,3 @@
+{:id :trip/now
+ :on :tap
+ :fn (fn [_ env ctx] {:keep (str "checked at " (env/now))})}

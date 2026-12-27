@@ -36,8 +36,3 @@ Guests | Where
 -------|------
 —<!--[kept/end trip/people]--> **people** | Dublin
 A few | Rome
-
-<!--action
-{:id :trip/people :on :open
- :fn (fn [] {:keep 42})}
--->

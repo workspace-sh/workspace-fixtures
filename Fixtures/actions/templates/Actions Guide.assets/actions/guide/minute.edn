@@ -1,0 +1,3 @@
+{:id :guide/minute
+ :on [:cron "* * * * *"]
+ :fn (fn [_ env ctx] {:keep (env/now)})}

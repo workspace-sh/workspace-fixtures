@@ -33,26 +33,3 @@ This should show its stars and brackets: <!--[kept fmt/text :as [:em value]]-->0
 ## A mistake
 
 The next value stays as it is, faded: <!--[kept fmt/n :as [:stong value]]-->unchanged<!--[kept/end]-->
-
-<!--action
-{:id :fmt/n :on :open
- :fn (fn [request env ctx] {:keep 42})}
--->
-
-<!--action
-{:id :fmt/hotel :on :open
- :as {:default [:a {:href web} name]
-      :price   [:strong price]}
- :fn (fn [request env ctx]
-       {:keep {:name "The Harbour" :web "https://example.org/harbour" :price "€420" :rooms 3}})}
--->
-
-<!--action
-{:id :fmt/list :on :open
- :fn (fn [request env ctx] {:keep ["passport" "charger" "rain jacket"]})}
--->
-
-<!--action
-{:id :fmt/text :on :open
- :fn (fn [request env ctx] {:keep "*stars* and [brackets](x)"})}
--->

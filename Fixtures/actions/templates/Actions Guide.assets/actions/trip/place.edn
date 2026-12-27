@@ -1,0 +1,10 @@
+{:id :trip/place
+ :on :open
+ :fresh {:days 1}
+ :needs {:fetch ["nominatim.openstreetmap.org"]}
+ :as [:span lat ", " lon]
+ :fn (fn [{:keys [q]} env ctx]
+       (let [found (env/fetch "https://nominatim.openstreetmap.org/search"
+                              {:q q :format "json" :limit 1})
+             r (first found)]
+         {:keep {:lat (:lat r) :lon (:lon r)}}))}
