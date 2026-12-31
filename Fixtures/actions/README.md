@@ -6,7 +6,7 @@ A Markdown document's text holds only the markers; its actions are files in its 
 
 Every value says when it last ran, so whether its action ran can be seen at a glance. An action that's stopped leaves its last value in the file, because a kept value is part of the document.
 
-All of these but this README and `templates/` are made by [`scripts/make-actions.py`](../../scripts/make-actions.py). Change the script and run it again rather than editing a fixture by hand.
+All of these but this README, `templates/` and `games/` are made by [`scripts/make-actions.py`](../../scripts/make-actions.py). Change the script and run it again rather than editing a fixture by hand.
 
 | Fixture | What it has |
 |---|---|
@@ -17,6 +17,17 @@ All of these but this README and `templates/` are made by [`scripts/make-actions
 | `Packing.txt`, `Budget.table` | What the document and the canvas read. Edit them to make the actions that watch them run again. |
 
 Run through the engine on 28 Nov 2026 with every action allowed: each ran, waited or failed as its section says.
+
+## Games
+
+[`games/`](games/) has two documents to play. They try taps on parts of a value, press and hold, and what's kept on the device. Nothing is saved in the file. To play one, copy the document and its `.assets` folder together. They need a version of Workspace that knows about taps on parts.
+
+| Document | How to play |
+|---|---|
+| `Minesweeper.md` | Tap a square to open it. Press and hold to flag a mine, or to start a new game. |
+| `Daily Word.md` | Tap the letters to spell a five-letter word, then ↵. You have six guesses. The word is the same for everyone and changes at midnight UTC. |
+
+The actions are written by hand. Change the size or the mines in Minesweeper's marker: `{:size 8 :mines 10}`.
 
 ## Templates
 
