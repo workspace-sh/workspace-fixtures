@@ -1,11 +1,12 @@
 {:id :game/mines
  :on #{:open :tap}
+ :title "Minesweeper"
  :commands [[:reveal "Reveal"] [:flag "Flag"] [:new "New Game"]]
  :as [:div
       [:p (:says value) (when (:from value) [:span " · " [:clock {:from (:from value)}]])]
       [:table {:align :center}
        (for [row (:rows value)]
-         [:tr (for [c row] [:td {:id (:id c) :width 36 :height 36 :align :center} (:face c)])])]]
+         [:tr (for [c row] [:td {:id (:id c) :aria-label (:said c) :width 36 :height 36 :align :center} (:face c)])])]]
  :fn
  (fn [request env ctx]
    (let [size (or (:size request) 9)
@@ -61,9 +62,11 @@
                   (if (contains? (:flags game) n) "🚩"
                     (if (contains? (:open game) n)
                       (let [c (nth counts n)] (if (= 0 c) "" (str c)))
-                      "⬜"))))]
+                      "⬜"))))
+         ;; A number says itself.
+         said {"💣" "Mine" "🚩" "Flag" "⬜" "Hidden" "" "Clear"}]
      {:state game
       :show {:says (if (:lost game) "Boom" (if (:won game) "Cleared!" (str (- mines (count (:flags game))) " left")))
              :from (when (not (or (:lost game) (:won game))) (:from game))
              :rows (for [y (range size)]
-                     (for [x (range size)] (let [n (+ (* y size) x)] {:id (id n) :face (face n)})))}}))}
+                     (for [x (range size)] (let [n (+ (* y size) x)] {:id (id n) :face (face n) :said (get said (face n))})))}}))}

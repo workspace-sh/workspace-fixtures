@@ -7,7 +7,7 @@
       [:p (:says value)]
       [:table {:align :center}
        (for [keys (:keys value)]
-         [:tr (for [k keys] [:td {:id (:id k) :width 34 :height 44 :align :center} (:face k)])])]]
+         [:tr (for [k keys] [:td {:id (:id k) :aria-label (:said k) :width 34 :height 44 :align :center} (:face k)])])]]
  :fn
  (fn [request env ctx]
    (let [words ["round" "photo" "quick" "space" "sport" "uncle" "maple" "rhyme" "fancy" "steam" "paper" "point"
@@ -57,5 +57,5 @@
       :show {:rows (concat rows (for [i (range (- 6 (count rows)))] (blank "")))
              :says (if won (str "Solved in " (count (:guesses now)) ". A new word comes at midnight UTC.")
                      (if (= 6 (count (:guesses now))) (str "It was " (str/upper-case answer) ". A new word comes at midnight UTC.") "Guess the word in six"))
-             :keys [(keys "qwertyuiop") (concat (keys "asdfghjkl") [{:id "delete" :face "⌫"}])
-                    (concat (keys "zxcvbnm") [{:face ""} {:face ""} {:id "enter" :face "↵"}])]}}))}
+             :keys [(keys "qwertyuiop") (concat (keys "asdfghjkl") [{:id "delete" :face "⌫" :said "Delete"}])
+                    (concat (keys "zxcvbnm") [{:face ""} {:face ""} {:id "enter" :face "↵" :said "Enter"}])]}}))}
