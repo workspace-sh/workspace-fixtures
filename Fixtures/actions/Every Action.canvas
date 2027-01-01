@@ -4,10 +4,10 @@
       "id": "title",
       "type": "text",
       "x": 0,
-      "y": -160,
+      "y": -200,
       "width": 360,
-      "height": 100,
-      "text": "# Every action, on a canvas\nEach box below is kept by an action."
+      "height": 140,
+      "text": "# Every action, on a canvas\nEach card below is filled in by an action: when it opens, from the web, every minute, when `Packing.txt` changes, and when you run it. Until then it says —."
     },
     {
       "id": "opened",
@@ -16,7 +16,7 @@
       "y": 0,
       "width": 360,
       "height": 100,
-      "text": "Opened: not run yet",
+      "text": "—",
       "x-action": "canvas/opened"
     },
     {
@@ -26,7 +26,7 @@
       "y": 0,
       "width": 360,
       "height": 100,
-      "text": "Dublin: not looked up yet",
+      "text": "—",
       "x-action": "canvas/place"
     },
     {
@@ -36,7 +36,7 @@
       "y": 140,
       "width": 360,
       "height": 100,
-      "text": "Every minute: not run yet",
+      "text": "—",
       "x-action": "canvas/minute"
     },
     {
@@ -46,8 +46,18 @@
       "y": 140,
       "width": 360,
       "height": 100,
-      "text": "Packing list: not read yet",
+      "text": "—",
       "x-action": "canvas/packing"
+    },
+    {
+      "id": "tapped",
+      "type": "text",
+      "x": 0,
+      "y": 280,
+      "width": 360,
+      "height": 100,
+      "text": "—",
+      "x-action": "canvas/tapped"
     }
   ],
   "edges": [
@@ -63,6 +73,7 @@
     "canvas/opened": "{:id :canvas/opened :on :open :fn (fn [_ env ctx] {:keep (str \"Opened: ran at \" (env/now))})}",
     "canvas/place": "{:id :canvas/place :on :open :needs {:fetch [\"nominatim.openstreetmap.org\"]} :fn (fn [_ env ctx] (let [r (first (env/fetch \"https://nominatim.openstreetmap.org/search\" {:q \"Dublin\" :format \"json\" :limit 1}))] {:keep (str \"Dublin: \" (get r :lat) \", \" (get r :lon) \" · fetched at \" (env/now))}))}",
     "canvas/minute": "{:id :canvas/minute :on [:cron \"* * * * *\"] :fn (fn [_ env ctx] {:keep (str \"Every minute: ticked at \" (env/now))})}",
-    "canvas/packing": "{:id :canvas/packing :on [:change \"Packing.txt\"] :needs {:read [\"Packing.txt\"]} :fn (fn [_ env ctx] {:keep (str \"Packing list: \" (env/read \"Packing.txt\") \" · read at \" (env/now))})}"
+    "canvas/packing": "{:id :canvas/packing :on [:change \"Packing.txt\"] :needs {:read [\"Packing.txt\"]} :fn (fn [_ env ctx] {:keep (str \"Packing list: \" (env/read \"Packing.txt\") \" · read at \" (env/now))})}",
+    "canvas/tapped": "{:id :canvas/tapped :on :tap :fn (fn [_ env ctx] {:keep (str \"Run by you at \" (env/now))})}"
   }
 }
